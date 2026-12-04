@@ -1,0 +1,12 @@
+DROP INDEX IF EXISTS ux_webhook_delivery_outbox_endpoint_v11;
+DROP INDEX IF EXISTS idx_webhook_deliveries_outbox_v11;
+ALTER TABLE webhook_deliveries DROP COLUMN IF EXISTS outbox_id;
+DROP INDEX IF EXISTS ux_audit_logs_hash_v11;
+DROP INDEX IF EXISTS idx_audit_logs_prev_hash_v11;
+ALTER TABLE audit_logs DROP COLUMN IF EXISTS hash;
+ALTER TABLE audit_logs DROP COLUMN IF EXISTS prev_hash;
+DROP TABLE IF EXISTS audit_integrity_runs;
+DROP TABLE IF EXISTS reconciliation_issues;
+DROP TABLE IF EXISTS reconciliation_runs;
+DROP TABLE IF EXISTS inventory_snapshots;
+DROP TABLE IF EXISTS webhook_subscriptions;

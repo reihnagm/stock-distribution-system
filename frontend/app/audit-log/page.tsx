@@ -1,0 +1,4 @@
+'use client';
+import {useEffect,useState} from 'react';import{Shell}from'@/components/Shell';import{api}from'@/lib/api';
+type Row={id:number;actor_id:number;action:string;entity_type:string;entity_id:number;metadata:string;created_at:string};
+export default function Page(){const[rows,setRows]=useState<Row[]>([]);useEffect(()=>{api('/audit-logs').then(setRows).catch(()=>location.href='/login')},[]);return <Shell><h1>Audit Log</h1><p>Jejak perubahan stock dan approval yang tidak boleh hilang.</p><table className="table"><thead><tr><th>Waktu</th><th>Actor</th><th>Action</th><th>Entity</th><th>Metadata</th></tr></thead><tbody>{rows.map(r=><tr key={r.id}><td>{new Date(r.created_at).toLocaleString('id-ID')}</td><td>User #{r.actor_id}</td><td><span className="badge">{r.action}</span></td><td>{r.entity_type} #{r.entity_id}</td><td className="mono">{r.metadata}</td></tr>)}</tbody></table></Shell>}

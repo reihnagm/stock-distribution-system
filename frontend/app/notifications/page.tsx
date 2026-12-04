@@ -1,0 +1,5 @@
+'use client';
+import {useEffect,useState} from 'react';
+import {api} from '@/lib/api'; import {Shell} from '@/components/Shell';
+type Row={id:number;type:string;title:string;message:string;read_at?:string|null;created_at:string};
+export default function Page(){const[rows,setRows]=useState<Row[]>([]);async function load(){setRows(await api('/notifications'))}useEffect(()=>{load()},[]);async function read(id:number){await api(`/notifications/${id}/read`,{method:'POST',body:'{}'});load()}return <Shell><div className="page-head"><div><h1>Notification Center</h1><p>Low stock, expiry, approval, dan alert operasional tersimpan di database.</p></div></div>{rows.length===0?<div className="card">Belum ada notifikasi.</div>:rows.map(r=><div className="card" key={r.id} style={{marginBottom:12}}><div className="page-head"><div><b>{r.title}</b><p>{r.message}</p><small>{new Date(r.created_at).toLocaleString()}</small></div>{!r.read_at&&<button className="btn secondary" onClick={()=>read(r.id)}>Mark Read</button>}</div></div>)}</Shell>}

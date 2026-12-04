@@ -1,0 +1,4 @@
+'use client';
+import {useEffect,useState} from 'react';import{Shell}from'@/components/Shell';import{api}from'@/lib/api';
+type Row={id:number;location_type:string;location_id:number;product_id:number;batch_id:number;quantity:number};
+export default function Page(){const[rows,setRows]=useState<Row[]>([]);useEffect(()=>{api('/inventory').then(setRows).catch(()=>location.href='/login')},[]);return <Shell><h1>Inventory Stock</h1><p>Stock per lokasi, produk, dan batch. Semua quantity disimpan dalam base unit.</p><table className="table"><thead><tr><th>Lokasi</th><th>Location ID</th><th>Product</th><th>Batch</th><th>Qty</th></tr></thead><tbody>{rows.map(r=><tr key={r.id}><td><span className="badge">{r.location_type}</span></td><td>#{r.location_id}</td><td>#{r.product_id}</td><td>#{r.batch_id}</td><td><b>{r.quantity}</b></td></tr>)}</tbody></table></Shell>}

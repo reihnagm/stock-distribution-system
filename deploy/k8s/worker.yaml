@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: stock-worker
+  namespace: stock-distribution
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: stock-worker}
+  template:
+    metadata:
+      labels: {app: stock-worker}
+    spec:
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: worker
+          image: ghcr.io/your-org/stock-distribution-backend:v11
+          command: ["/app/worker"]
+          envFrom:
+            - configMapRef: {name: stock-config}
+            - secretRef: {name: stock-secret}
+          resources:
+            requests: {cpu: "100m", memory: "128Mi"}
+            limits: {cpu: "500m", memory: "512Mi"}
